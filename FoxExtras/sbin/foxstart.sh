@@ -561,6 +561,12 @@ post_init() {
   # write OrangeFox props to the log
   echo "DEBUG: OrangeFox: Fox properties:" >> $LOG
   getprop | grep 'orangefox' >> $LOG
+
+  # use new magisk uninstall zip for saving space
+  local MZ="/FFiles/OF_Magisk/Magisk.zip"
+  if [ -e $MZ ]; then
+     cp $MZ /FFiles/OF_Magisk/uninstall.zip
+  fi
 }
 
 ### main() ###

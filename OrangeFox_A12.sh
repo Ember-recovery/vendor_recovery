@@ -19,7 +19,7 @@
 # 	Please maintain this if you use this script or any part of it
 #
 # ******************************************************************************
-# 16 March 2025
+# 02 April 2025
 #
 # *** This script is for the OrangeFox Android 12.1 manifest ***
 #
@@ -676,9 +676,9 @@ local TDT=$(date "+%d %B %Y")
      sed -i -e "s/^FOX_VENDOR_BOOT_RECOVERY=.*/FOX_VENDOR_BOOT_RECOVERY=\"1\"/" $F
      sed -i -e "s/^FOX_VENDOR_BOOT_RECOVERY_V3_HDR=.*/FOX_VENDOR_BOOT_RECOVERY_V3_HDR=\"$isVB_V3\"/" $F
 
-     if [ "$FOX_VENDOR_BOOT_FLASH_RAMDISK_ONLY" = "1" ] ; then
+     if [ "$FOX_INSTALLER_VENDOR_BOOT_RAMDISK_INSTALL" = "1" ] ; then
      	echo -e "${RED}-- Vendor_boot: - enabling vendor_boot ramdisk flash mode for the installer ... ${NC}"
-     	sed -i -e "s/^FOX_VENDOR_BOOT_FLASH_RAMDISK_ONLY=.*/FOX_VENDOR_BOOT_FLASH_RAMDISK_ONLY=\"1\"/" $F
+	sed -i -e "s/^FOX_INSTALLER_VENDOR_BOOT_RAMDISK_INSTALL=.*/FOX_INSTALLER_VENDOR_BOOT_RAMDISK_INSTALL=\"1\"/" $F
      fi
   fi
 

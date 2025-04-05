@@ -250,8 +250,15 @@
   - set custom flashlight path (if flashlight isn't working)
   - eg. OF_FL_PATH1="/sys/class/leds/led_torch_2"
 #
-"FOX_VERSION"
-  - the version number of the release
+"FOX_VERSION" [OBSOLETE!!]
+  - This is obsolete. The OrangeFox release version number (eg, "R11.2", "R11.4", etc) is now determined automatically
+  - if you wish to add your own version stamp to the release version number, use "FOX_MAINTAINER_PATCH_VERSION" (see below)
+#
+"FOX_MAINTAINER_PATCH_VERSION" [NEW]
+  - use this to add your maintainer version information (if desired) to the OrangeFox release version number
+  - the value supplied here should not be preceded by any separator (an underscore is added automatically)
+  - eg. export FOX_MAINTAINER_PATCH_VERSION="04" (produces something like "R11.3_04")
+  - default = nothing
 #
 "OF_MAINTAINER"
   - the maintainer's name

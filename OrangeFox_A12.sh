@@ -19,7 +19,7 @@
 # 	Please maintain this if you use this script or any part of it
 #
 # ******************************************************************************
-# 02 April 2025
+# 05 April 2025
 #
 # *** This script is for the OrangeFox Android 12.1 manifest ***
 #
@@ -34,6 +34,7 @@
 # other methods for patching recovery/boot images are no longer supported
 export OF_USE_MAGISKBOOT_FOR_ALL_PATCHES=1
 export OF_USE_MAGISKBOOT=1
+export FOX_INTERNAL_RELEASE=R11.3
 
 # device name
 FOX_DEVICE=$(cut -d'_' -f2 <<<$TARGET_PRODUCT)
@@ -309,11 +310,10 @@ if [ -z "$FOX_BUILD_TYPE" ]; then
    export FOX_BUILD_TYPE=Unofficial
 fi
 
-# fox_version && fox_build
-if [ -z "$FOX_VERSION" ]; then
-   FOX_BUILD=Unofficial
-else
-   FOX_BUILD=$FOX_VERSION
+# build name
+FOX_BUILD="$FOX_INTERNAL_RELEASE"
+if [ -n "$FOX_MAINTAINER_PATCH_VERSION" ]; then
+  FOX_BUILD=$FOX_BUILD"_"$FOX_MAINTAINER_PATCH_VERSION
 fi
 
 # variant

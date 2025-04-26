@@ -19,7 +19,7 @@
 # 	Please maintain this if you use this script or any part of it
 #
 # ******************************************************************************
-# 05 April 2025
+# 26 April 2025
 #
 # *** This script is for the OrangeFox Android 12.1 manifest ***
 #
@@ -1425,6 +1425,24 @@ if [ "$FOX_VENDOR_CMD" = "Fox_Before_Recovery_Image" ]; then
          $CP -pf $FOX_VENDOR_PATH/prebuilt/$TARGET_ARCH/zip $FOX_RAMDISK/$RAMDISK_SBIN/
          chmod 0755 $FOX_RAMDISK/$RAMDISK_SBIN/zip
       fi
+  fi
+
+  # Include standalone "fsck.erofs" binary ?
+  if [ "$FOX_USE_FSCK_EROFS_BINARY" = "1" ]; then
+      echo -e "${GREEN}-- Copying the \"fsck.erofs\" binary ...${NC}"
+      $CP -p $FOX_VENDOR_PATH/prebuilt/$TARGET_ARCH/fsck.erofs $FOX_RAMDISK/$RAMDISK_SBIN/
+      chmod 0755 $FOX_RAMDISK/$RAMDISK_SBIN/fsck.erofs
+  else
+      rm -f $FOX_RAMDISK/$RAMDISK_SBIN/fsck.erofs
+  fi
+
+  # Include standalone "patchelf" binary ?
+  if [ "$FOX_USE_PATCHELF_BINARY" = "1" ]; then
+      echo -e "${GREEN}-- Copying the \"patchelf\" binary ...${NC}"
+      $CP -p $FOX_VENDOR_PATH/prebuilt/$TARGET_ARCH/patchelf $FOX_RAMDISK/$RAMDISK_SBIN/
+      chmod 0755 $FOX_RAMDISK/$RAMDISK_SBIN/patchelf
+  else
+      rm -f $FOX_RAMDISK/$RAMDISK_SBIN/patchelf
   fi
 
   # if zip is built from source (in /system/bin/) create a symlink to it if necessary

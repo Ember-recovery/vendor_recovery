@@ -19,7 +19,7 @@
 # 	Please maintain this if you use this script or any part of it
 #
 # ******************************************************************************
-# 13 May 2025
+# 30 July 2025
 #
 # *** This script is for the OrangeFox Android 12.1 manifest ***
 #
@@ -1182,6 +1182,13 @@ if [ "$FOX_VENDOR_CMD" = "Fox_Before_Recovery_Image" ]; then
   if [ -f "$FOX_RAMDISK/$RAMDISK_SBIN/magiskboot" ]; then
      rm -f "$FOX_RAMDISK/$RAMDISK_SYSTEM_BIN/magiskboot"
      ln -sf /sbin/magiskboot "$FOX_RAMDISK/$RAMDISK_SYSTEM_BIN/magiskboot"
+  fi
+
+  # dmsetup - for killing userdata before formatting data
+  if [ "$FOX_USE_DMSETUP" = "1" ]; then
+	echo -e "${GREEN}-- Copying the \"dmsetup\" binary ...${NC}"
+	$CP -p $FOX_VENDOR_PATH/prebuilt/$TARGET_ARCH/dmsetup $FOX_RAMDISK/$RAMDISK_SBIN/
+	chmod 0755 $FOX_RAMDISK/$RAMDISK_SBIN/dmsetup
   fi
 
   # try to fix toolbox egrep/fgrep symlink bug

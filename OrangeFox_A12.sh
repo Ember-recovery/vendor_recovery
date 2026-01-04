@@ -34,7 +34,7 @@
 # other methods for patching recovery/boot images are no longer supported
 export OF_USE_MAGISKBOOT_FOR_ALL_PATCHES=1
 export OF_USE_MAGISKBOOT=1
-export FOX_INTERNAL_RELEASE=R11.3
+export FOX_INTERNAL_RELEASE=R12.0
 
 # device name
 FOX_DEVICE=$(cut -d'_' -f2 <<<$TARGET_PRODUCT)

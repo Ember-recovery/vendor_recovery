@@ -4,7 +4,7 @@ OrangeFox Recovery R12.0 Changelog
 -----------------------------------
 
 == R12.0 ==
-- Interface design refresh, inspired by Material Expressive
+- Interface design overhaul, inspired by Material Expressive
 - New icons, which are renderring as svg
 - Brand new OrangeFox themes: Fox white and Fox dark.
 - Gesture navigation is now enabled by default

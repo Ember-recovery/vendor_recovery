@@ -23,7 +23,7 @@
 # HOME
 HOME=$(getprop "ro.orangefox.home")
 [ -z "$HOME" ] && HOME=/sdcard/Fox
-[ ! -d $HOME ] && mkdir -p -m 0777 $HOME
+[ ! -d $HOME ] && mkdir -p -m 0755 $HOME
 [ ! -d $HOME ] && HOME=/tmp
 export HOME
 

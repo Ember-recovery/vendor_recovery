@@ -22,7 +22,7 @@
 set_permissions() {
 	chcon -R "u:object_r:media_rw_data_file:s0" "$1";
 	chown -R media_rw:media_rw "$1";
-	chmod -R 0777 "$1";
+	chmod -R 0755 "$1";
 }
 
 # --- #

@@ -11,10 +11,13 @@ OrangeFox Recovery Credits
 * Ctapchuk
 * MrYacha
 
-== For donating ==
+== Supported by ==
+* Vercel
+* General Translation
 * GitLab.com
 * JetBrains
 * ua-hosting.company
+* Bakers on the our OpenCollective page
 
 * Our maintainers
 * Our testers who test many builds per day
